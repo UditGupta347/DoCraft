@@ -1,0 +1,95 @@
+{
+  "name": "DocumentationProject",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "github_url",
+        "zip_upload"
+      ],
+      "description": "How the project was provided"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "GitHub URL if provided"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Uploaded ZIP file URL if provided"
+    },
+    "target_audience": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "enterprise"
+      ],
+      "default": "intermediate"
+    },
+    "documentation_tone": {
+      "type": "string",
+      "enum": [
+        "simple",
+        "professional",
+        "enterprise"
+      ],
+      "default": "professional"
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "frontend",
+        "backend",
+        "full-stack",
+        "ml",
+        "system-design",
+        "auto-detect"
+      ],
+      "default": "auto-detect"
+    },
+    "analysis_result": {
+      "type": "object",
+      "description": "Detected tech stack, structure, and APIs"
+    },
+    "generated_readme": {
+      "type": "string",
+      "description": "Generated README.md content"
+    },
+    "generated_architecture": {
+      "type": "string",
+      "description": "Architecture diagram in Mermaid format"
+    },
+    "generated_api_docs": {
+      "type": "string",
+      "description": "API documentation if applicable"
+    },
+    "generated_folder_structure": {
+      "type": "string",
+      "description": "Folder structure explanation"
+    },
+    "generated_setup_guide": {
+      "type": "string",
+      "description": "Setup and usage instructions"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "analyzing",
+        "generating",
+        "completed",
+        "error"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "name",
+    "source_type"
+  ]
+}
